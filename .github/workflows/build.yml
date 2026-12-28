@@ -35,7 +35,7 @@ jobs:
           pip install -r scripts/requirements.txt
 
       - name: WoW Packager
-        uses: BigWigsMods/packager@v2.5.1
+        uses: BigWigsMods/packager@v2
 
       - uses: actions/upload-artifact@v6
         with:
