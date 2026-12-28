@@ -1,4 +1,4 @@
-## Interface: 110205, 50501, 30400, 20505, 11508
+## Interface: 110205, 50501, 30403, 20506, 16001, 11509
 ## Version: @project-version@
 ## Author: datagutten
 ## Title: Lib: Hunter Pet Info
@@ -11,8 +11,9 @@ libs\LibStub\LibStub.lua
 libs\BM-utils\lib.xml
 #@end-no-lib-strip@
 data\classic.xml [AllowLoadGameType vanilla]
+data\forever.xml [AllowLoadGameType forever]
 data\bcc.xml [AllowLoadGameType tbc]
 data\wrath.xml [AllowLoadGameType wrath]
 data\mists.xml [AllowLoadGameType mists]
-data\retail.xml [AllowLoadGameType mainline]
+data\retail.xml [AllowLoadGameType standard]
 lib.xml
