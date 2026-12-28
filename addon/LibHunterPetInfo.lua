@@ -1,9 +1,10 @@
+---@type LibHunterPetInfo
 _G['LibPet'] = {}
 local LibPet = _G['LibPet']
 LibPet.version = '@project-version@@classic@'
-LibPet.utils = _G['BMUtils']
-LibPet.utils = _G.LibStub("BM-utils-1")
 LibPet.tables = _G['PetInfo']
+---@type BMUtilsText
+local text_utils = _G.LibStub('BMUtilsText')
 
 function LibPet.getTable(tableName)
     assert(LibPet.tables[tableName], ('Invalid table name: %s'):format(tableName or 'nil'))
@@ -129,13 +130,13 @@ end
 
 function LibPet.levelRange(low, high, check)
     if check and low > check then
-        low = LibPet.utils:colorize(low, 0xff, 0x20, 0x20)
+        low = text_utils.colorize(low, 0xff, 0x20, 0x20)
     end
     if high and high~=low then
         if check and high > check then
-            high = LibPet.utils:colorize(high, 0xff, 0x20, 0x20)
+            high = text_utils.colorize(high, 0xff, 0x20, 0x20)
         end
-        return LibPet.utils:sprintf('%s-%s', low, high)
+        return ('%s-%s'):format(low, high)
     else
         return low
     end
@@ -179,9 +180,9 @@ function LibPet.petLevelString(petInfo)
     end
 
 	if classification ~= '' and range ~= '' then
-		return LibPet.utils:sprintf('%s (%s %s)', petInfo['name'], range, classification)
+        return ('%s (%s %s)'):format(petInfo['name'], range, classification)
 	elseif (range or classification) ~= '' then
-		return LibPet.utils:sprintf('%s (%s)', petInfo['name'], range or classification)
+		return ('%s (%s)'):format(petInfo['name'], range or classification)
 	else
 		return petInfo['name']
 	end

@@ -1,7 +1,8 @@
 _G['PetSpells'] = {}
 local PetSpells = _G['PetSpells']
 local LibPet = _G['LibPet']
-local utils = _G.LibStub('BM-utils-1', 5)
+---@type BMUtilsText
+local text_utils = _G.LibStub('BMUtilsText')
 
 --/dump PetSkills.getSpellRank(16829)
 ---Get spell rank and icon
@@ -43,9 +44,9 @@ end
 ---@return string spellId, spellName, GetSpellInfo
 function PetSpells.getSpellFromIcon(icon, rank)
     local ranks = PetSpells.getSpellRanks(icon)
-    assert(ranks[rank], utils:sprintf('Invalid rank %d', rank))
-    local spellName, iconTexture = _G.GetSpellInfo(ranks[rank])
-    return ranks[rank], spellName, iconTexture
+    assert(ranks[rank], ('Invalid rank %d'):format(rank))
+    local spellInfo = _G.C_Spell.GetSpellInfo(ranks[rank])
+    return ranks[rank], spellInfo['name'], spellInfo['iconID']
 end
 
 function PetSpells.getSpellIconFromTexture(texture)
@@ -70,9 +71,9 @@ function PetSpells.generateNamesToIcons()
     local iconNames = {}
     for icon, ranks in pairs(LibPet.getTable('SpellRanks')) do
         for _, spellId in pairs(ranks) do
-            local name = _G.GetSpellInfo(spellId);
-            if name ~= nil and not iconNames[name] then
-                iconNames[name] = icon
+            local info = _G.C_Spell.GetSpellInfo(spellId);
+            if info ~= nil and  not iconNames[info['name']] then
+                iconNames[info['name']] = icon
             end
         end
     end
@@ -84,11 +85,12 @@ function PetSpells.idToName(localize)
     for id, spell in pairs(LibPet.getTable('SpellProperties')) do
         if spell['rank'] == 1 or spell['rank'] == nil then
             if localize then
-                local name = _G.GetSpellInfo(id)
-                if name == nil then
-                    LibPet.utils:error('Name not found for spell with id ' .. id)
+                local info = _G.C_Spell.GetSpellInfo(id);
+                if info == nil then
+                    text_utils.error('Name not found for spell with id ' .. id)
                     idNames[spell['name']] = id
                 else
+                    local name = info['name']
                     idNames[name] = id
                 end
             else
@@ -138,8 +140,8 @@ end
 
 --/dump PetSpells.getPetsWithSpell(1754, 33)
 function PetSpells.getPetsWithSpell(spellId, zone)
-    assert(spellId>0, 'spellId is zero')
-    assert(zone>0, 'zone is zero')
+    assert(spellId > 0, 'spellId is zero')
+    assert(zone > 0, 'zone is zero')
     --utils:printf('Get pets with spell %d in zone %d', spellId, zone)
     local spell = PetSpells.getSpellProperties(spellId)
     if spell['source'] == nil then
@@ -147,7 +149,7 @@ function PetSpells.getPetsWithSpell(spellId, zone)
         return {}
     end
     if type(spell['source']) ~= 'table' then
-        utils:printf('%s source is %s', spellId, spell['source'])
+        print(('%s source is %s'):format(spellId, spell['source']))
         --return spell['source']
         return {}
     end
