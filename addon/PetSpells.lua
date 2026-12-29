@@ -28,7 +28,7 @@ end
 
 function PetSpells.getSpellProperties(spellId)
     local properties = PetSpellProperties[spellId]
-    local localizedName = _G.GetSpellInfo(properties['id'])
+    local localizedName = _G.C_Spell.GetSpellInfo(properties['id'])
     if localizedName ~= nil then
         properties['name'] = localizedName['name']
     end
