@@ -32,7 +32,7 @@ jobs:
       - name: Build the addon
         uses: BigWigsMods/packager@v2
         with:
-          args: -g ${{ matrix.game_version }} -z -d
+          args: -g bcc -z -d
 
       - name: Move libraries
         run: mv .release/LibHunterPetInfo/libs .
