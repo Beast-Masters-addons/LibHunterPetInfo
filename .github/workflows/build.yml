@@ -12,6 +12,41 @@ on:
   workflow_dispatch:
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install lua dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get -y install luarocks
+          sudo luarocks install luaunit
+          sudo luarocks install luacov
+          sudo luarocks install luacheck
+
+      - name: Run luacheck
+        run: luacheck addon
+
+      - name: Build the addon
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -g ${{ matrix.game_version }} -z -d
+
+      - name: Move libraries
+        run: mv .release/LibHunterPetInfo/libs .
+
+      - name: Run tests
+        run: for test in test*.lua; do lua -lluacov "$test"; done
+        working-directory: tests
+        env:
+          GAME_VERSION: bcc
+
+      - uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+
   build:
     runs-on: ubuntu-latest
     env:
