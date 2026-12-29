@@ -4,7 +4,6 @@ local BeastLore = _G['BeastLore']
 if not _G['BeastLoreData'] then
     _G['BeastLoreData'] = {}
 end
-local utils = _G.LibStub('BM-utils-1', 5)
 
 ---Get the content of the current tooltip
 function BeastLore.ReadTooltip()
@@ -43,7 +42,7 @@ function BeastLore.ParseBeastLore(tooltip)
                 if key == 'abilities' then
                     for spell, rank in string.gmatch(match, '(%u[%w ]+) %(Rank (%d)%)') do
                         --@debug@
-                        utils:printf('Spell %s Rank %d', spell, rank)
+                        print(('Spell %s Rank %d'):format(spell, rank))
                         --@end-debug@
                         table.insert(abilities, { name = spell, rank = rank })
                     end
