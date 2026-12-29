@@ -2,7 +2,6 @@
 ..\FrameXML\UI.xsd">
     <Script file="addon\LocalizedTables.lua"/>
 
-    <Script file="addon\PetDataTables.lua"/>
     <Script file="addon\BeastLore.lua"/>
     <Script file="addon\BeastLoreEvents.lua"/>
     <Script file="addon\LibHunterPetInfo.lua"/>

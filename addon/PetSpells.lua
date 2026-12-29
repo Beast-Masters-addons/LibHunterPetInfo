@@ -3,12 +3,17 @@ local PetSpells = _G['PetSpells']
 local LibPet = _G['LibPet']
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
+local PetSpellRanks = _G.PetSpellRanks
+local PetSpellProperties = _G.PetSpellProperties
+local PetSpellIconTextures = _G.PetSpellIconTextures
+local PetFamilySpells=_G.PetFamilySpells
+local PetAbilitySource = _G.PetAbilitySource
 
 --/dump PetSkills.getSpellRank(16829)
 ---Get spell rank and icon
 ---@param spellId number
 function PetSpells.getSpellRank(spellId)
-    for icon, ranks in pairs(LibPet.tables['SpellRanks']) do
+    for icon, ranks in pairs(PetSpellRanks) do
         for rank, spellId_check in pairs(ranks) do
             if spellId == spellId_check then
                 return rank, icon
@@ -18,23 +23,22 @@ function PetSpells.getSpellRank(spellId)
 end
 
 function PetSpells.getSpellRanks(spellIcon)
-    return LibPet.getInfo('SpellRanks', spellIcon)
+    return PetSpellRanks[spellIcon]
 end
 
 function PetSpells.getSpellProperties(spellId)
-    local properties = LibPet.getInfo('SpellProperties', spellId)
+    local properties = PetSpellProperties[spellId]
     local localizedName = _G.GetSpellInfo(properties['id'])
     if localizedName ~= nil then
-        properties['name'] = localizedName
+        properties['name'] = localizedName['name']
     end
     return properties
 end
 
 function PetSpells.getSpellPropertiesByIcon(spellIcon, rank)
-    local ranks = LibPet.tables['SpellRanks']
-    assert(ranks[spellIcon], 'Unknown spell icon: ' .. spellIcon)
-    assert(ranks[spellIcon][rank], ('Invalid rank %d for spell %s'):format(rank or 0, spellIcon))
-    local spellId = ranks[spellIcon][rank]
+    assert(PetSpellRanks[spellIcon], 'Unknown spell icon: ' .. spellIcon)
+    assert(PetSpellRanks[spellIcon][rank], ('Invalid rank %d for spell %s'):format(rank or 0, spellIcon))
+    local spellId = PetSpellRanks[spellIcon][rank]
     return PetSpells.getSpellProperties(spellId)
 end
 
@@ -50,7 +54,7 @@ function PetSpells.getSpellFromIcon(icon, rank)
 end
 
 function PetSpells.getSpellIconFromTexture(texture)
-    return LibPet.getInfo('SpellIconTextures', texture)
+    return PetSpellIconTextures[texture]
 end
 
 --/dump PetSkills.getSkillSource('ability_druid_supriseattack', 1)
@@ -58,21 +62,21 @@ function PetSpells.getSkillSource(icon, rank)
     if rank == nil then
         rank = 1
     end
-    if LibPet.tables['AbilitySource'][icon] == nil then
+    if PetAbilitySource[icon] == nil then
         --@debug@
         print('No source information for ' .. icon)
         --@end-debug@
         return
     end
-    return LibPet.tables['AbilitySource'][icon][rank]
+    return PetAbilitySource[icon][rank]
 end
 
 function PetSpells.generateNamesToIcons()
     local iconNames = {}
-    for icon, ranks in pairs(LibPet.getTable('SpellRanks')) do
+    for icon, ranks in pairs(PetSpellRanks) do
         for _, spellId in pairs(ranks) do
             local info = _G.C_Spell.GetSpellInfo(spellId);
-            if info ~= nil and  not iconNames[info['name']] then
+            if info ~= nil and not iconNames[info['name']] then
                 iconNames[info['name']] = icon
             end
         end
@@ -82,7 +86,7 @@ end
 
 function PetSpells.idToName(localize)
     local idNames = {}
-    for id, spell in pairs(LibPet.getTable('SpellProperties')) do
+    for id, spell in pairs(PetSpellProperties) do
         if spell['rank'] == 1 or spell['rank'] == nil then
             if localize then
                 local info = _G.C_Spell.GetSpellInfo(id);
@@ -116,7 +120,7 @@ end
 
 function PetSpells.learnableByFamilies(spellIcon)
     local families = {}
-    for familyIcon, familySpells in pairs(LibPet.tables['FamilySpells']) do
+    for familyIcon, familySpells in pairs(PetFamilySpells) do
         local familyInfo = LibPet.getFamilyInfoFromIcon(familyIcon)
         for _, spellIcon_check in ipairs(familySpells) do
             local spellInfo = PetSpells.getSpellPropertiesByIcon(spellIcon_check, 1)

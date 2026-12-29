@@ -3,17 +3,20 @@
 
 _G['ZoneInfo'] = {}
 local ZoneInfo = _G['ZoneInfo']
-local LibPet = _G['LibPet']
+
+local ZoneData = _G.ZoneData
+local MapToZone = _G.MapToZone
+local ZonesNameToId = _G.ZonesNameToId
 
 function ZoneInfo.getZoneInfo(zoneId)
-    return LibPet.getInfo('Zones', zoneId)
+    return ZoneData[zoneId]
 end
 
 function ZoneInfo.getZoneId(mapId)
-    local zoneId = LibPet.getInfo('MapToZone', mapId, true)
+    local zoneId = MapToZone[mapId]
     --@debug@
     if zoneId == nil then
-        print(zoneId, 'zoneId not found for mapId '..mapId)
+        print(zoneId, 'zoneId not found for mapId ' .. mapId)
     end
     --@end-debug@
     return zoneId
@@ -34,5 +37,5 @@ end
 ---Get zone id by english name
 ---@param zoneName string
 function ZoneInfo.getZoneIdByName(zoneName)
-    return LibPet.getInfo('ZonesNameToId', zoneName)
+    return ZonesNameToId[zoneName]
 end

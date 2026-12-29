@@ -5,40 +5,23 @@ LibPet.version = '@project-version@@classic@'
 LibPet.tables = _G['PetInfo']
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
-
-function LibPet.getTable(tableName)
-    assert(LibPet.tables[tableName], ('Invalid table name: %s'):format(tableName or 'nil'))
-    return LibPet.tables[tableName]
-end
-
-function LibPet.getInfo(tableName, key, allow_missing)
-	assert(type(key) ~= 'table', 'Key is table')
-	if not key then
-        error('Empty key, table ' .. tableName)
-	end
-	local table = LibPet.tables[tableName]
-	if not table then
-		error(tableName..' is not a valid table name')
-	end
-	local info = table[key]
-	if not info and not allow_missing then
-		error(key..' is not a valid key in table '..tableName)
-	end
-	return info
-end
+local PetFamilySpells = _G.PetFamilySpells
+local PetFamilies = _G.PetFamilies
+local PetProperties = _G.PetProperties
+local PetAbilitySource = _G.PetAbilitySource
 
 function LibPet.getFamilyNames()
     return _G.LocalizedTables.getTable('PetFamilyNames')
 end
 
 function LibPet.familyInfo(familyId)
-    local family = LibPet.getInfo('Families', familyId)
-    family['spells'] = LibPet.getInfo('FamilySpells', family['icon'])
+    local family = PetFamilies[familyId]
+    family['spells'] = PetFamilySpells[family['icon']]
     return family
 end
 
 function LibPet.familyName(familyId)
-	return LibPet.familyInfo(familyId)['name']
+    return LibPet.familyInfo(familyId)['name']
 end
 
 function LibPet.getLocalizedFamilyName(familyId)
@@ -70,18 +53,18 @@ function LibPet.getDietStrings(familyId)
 end
 
 function LibPet.getFamilyInfoFromTexture(texture)
-	assert(texture, 'Texture is empty')
-	for _, family in pairs(_G['PetFamilies']) do
-		if family['icon_texture'] == texture then
-			return family
-		end
-	end
-	error('No pet family found with icon texture ' .. texture)
+    assert(texture, 'Texture is empty')
+    for _, family in pairs(PetFamilies) do
+        if family['icon_texture'] == texture then
+            return family
+        end
+    end
+    error('No pet family found with icon texture ' .. texture)
 end
 
 function LibPet.getFamilyInfoFromIcon(icon)
     assert(icon, 'Icon is empty')
-    for _, family in pairs(LibPet.getTable('Families')) do
+    for _, family in pairs(PetFamilies) do
         if family['icon'] == icon then
             return family
         end
@@ -90,12 +73,12 @@ function LibPet.getFamilyInfoFromIcon(icon)
 end
 
 function LibPet.petProperties(id)
-    return LibPet.getInfo('PetProperties', id, true)
+    return PetProperties[id]
 end
 
 function LibPet.zonePets(zoneId)
     local pets = {}
-    for petId, petInfo in pairs(LibPet.getTable('PetProperties')) do
+    for petId, petInfo in pairs(PetProperties) do
         for _, location in ipairs(petInfo['location']) do
             if location == zoneId then
                 table.insert(pets, petId, petInfo)
@@ -111,7 +94,7 @@ end
 function LibPet.petSkills(npcId)
 	assert(npcId, 'Missing NPC id')
 	local skills = {}
-	for spellIcon, skill in pairs(LibPet.tables['AbilitySource']) do
+    for spellIcon, skill in pairs(PetAbilitySource) do
 		for rankKey, npcList in ipairs(skill) do
 			if type(npcList) == 'table' then
 				for _, npc in ipairs(npcList) do

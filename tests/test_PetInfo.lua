@@ -3,7 +3,7 @@ local lu = require('luaunit')
 loadfile('wow_functions.lua')()
 --loadfile('Util.lua')()
 --loadfile('../libs/LibStub/LibStub.lua')()
-_G['PetInfo'] = {}
+
 _G['locale'] = 'deDE'
 loadfile('../scripts/build_utils/utils/load_toc.lua')('../LibHunterPetInfo.toc', { 'BeastLoreEvents.lua' })
 
@@ -12,8 +12,6 @@ loadfile('../scripts/build_utils/utils/load_toc.lua')('../LibHunterPetInfo.toc',
 _G['test'] = {}
 local test = _G['test']
 local LibPet = _G['LibPet']
-
---print(_G['PetInfo']['Families'])
 
 function test.testFamilyInfo()
 	local info = LibPet.familyInfo(4)
