@@ -1,17 +1,12 @@
-local lu = require('luaunit')
-
-loadfile('wow_functions.lua')()
---loadfile('Util.lua')()
---loadfile('../libs/LibStub/LibStub.lua')()
-
 _G['locale'] = 'deDE'
+local lu = require('luaunit')
+loadfile('wow_functions.lua')()
 loadfile('../scripts/build_utils/utils/load_toc.lua')('../LibHunterPetInfo.toc', { 'BeastLoreEvents.lua' })
-
---print(_G['PetInfo']['Pets']['Snow Leopard']['family'])
 
 _G['test'] = {}
 local test = _G['test']
-local LibPet = _G['LibPet']
+---@type LibHunterPetInfo
+local LibPet = _G.LibStub('LibHunterPetInfo')
 
 function test.testFamilyInfo()
 	local info = LibPet.familyInfo(4)

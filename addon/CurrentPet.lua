@@ -1,7 +1,13 @@
-_G['CurrentPet'] = {}
-local CurrentPet = _G['CurrentPet']
-local PetSpells = _G['PetSpells']
-local LibPet = _G['LibPet']
+---@class LibHunterPetCurrentPet
+local CurrentPet = _G.LibStub:NewLibrary("LibHunterPetCurrentPet", 0)
+if not CurrentPet then
+    return
+end
+
+---@type LibHunterPetSpells
+local PetSpells = _G.LibStub('LibHunterPetSpells')
+---@type LibHunterPetInfo
+local LibPet = _G.LibStub('LibHunterPetInfo')
 
 ---Bitwise AND for Lua 5.1
 ---https://stackoverflow.com/a/32387452/2630074

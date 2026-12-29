@@ -2,6 +2,8 @@ local frame = _G.CreateFrame("FRAME") -- Need a frame to respond to events
 frame:RegisterEvent("ADDON_LOADED") -- Fired when saved variables are loaded
 local beast_lore_target
 local addonName = ...
+---@type LibHunterPetBeastLore
+local BeastLore = _G.LibStub("LibHunterPetBeastLore")
 
 -- Event handler
 function frame:OnEvent(event, ...)
@@ -44,7 +46,7 @@ end
 
 function frame.UPDATE_MOUSEOVER_UNIT()
     if _G.GetUnitName("mouseover") == beast_lore_target then
-        local lore = _G['BeastLore']:ParseBeastLoreTooltip()
+        local lore = BeastLore:ParseBeastLoreTooltip()
         if not lore then
             return
         end

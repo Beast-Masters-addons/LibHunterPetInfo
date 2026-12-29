@@ -5,8 +5,8 @@ loadfile('../scripts/build_utils/utils/load_toc.lua')('../LibHunterPetInfo.toc',
 
 _G['test'] = {}
 local test = _G['test']
----@type LibHunterPetInfoSpells
-local PetSpells = _G['PetSpells']
+---@type LibHunterPetSpells
+local PetSpells = _G.LibStub('LibHunterPetSpells')
 
 function test.testGetSpellRank()
     local rank, icon = PetSpells.getSpellRank(16829)

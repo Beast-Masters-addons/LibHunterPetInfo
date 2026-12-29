@@ -4,7 +4,8 @@ loadfile('../scripts/build_utils/utils/load_toc.lua')('../LibHunterPetInfo.toc',
 
 _G['test'] = {}
 local test = _G['test']
-local ZoneInfo = _G['ZoneInfo']
+---@type ZoneInfo
+local ZoneInfo = _G.LibStub('ZoneInfo')
 
 function test.testGetZoneInfo()
     local info = ZoneInfo.getZoneInfo(33)

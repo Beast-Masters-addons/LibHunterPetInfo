@@ -1,5 +1,8 @@
-_G['BeastLore'] = {}
-local BeastLore = _G['BeastLore']
+---@class LibHunterPetBeastLore
+local BeastLore = _G.LibStub:NewLibrary("LibHunterPetBeastLore", 0)
+if not BeastLore then
+    return
+end
 
 if not _G['BeastLoreData'] then
     _G['BeastLoreData'] = {}

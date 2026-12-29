@@ -1,8 +1,8 @@
 ---Most map related functions in WoW work with uiMapId which is different from the zone id used on Wowhead
 ---This is a library to help with that
 
-_G['ZoneInfo'] = {}
-local ZoneInfo = _G['ZoneInfo']
+---@class ZoneInfo
+local ZoneInfo = _G.LibStub:NewLibrary("ZoneInfo", 0)
 
 local ZoneData = _G.ZoneData
 local MapToZone = _G.MapToZone

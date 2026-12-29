@@ -1,8 +1,14 @@
-_G['PetSpells'] = {}
-local PetSpells = _G['PetSpells']
-local LibPet = _G['LibPet']
+---@class LibHunterPetSpells
+local PetSpells = _G.LibStub:NewLibrary("LibHunterPetSpells", 0)
+if not PetSpells then
+    return
+end
+
+---@type LibHunterPetInfo
+local LibPet = _G.LibStub('LibHunterPetInfo')
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
+
 local PetSpellRanks = _G.PetSpellRanks
 local PetSpellProperties = _G.PetSpellProperties
 local PetSpellIconTextures = _G.PetSpellIconTextures

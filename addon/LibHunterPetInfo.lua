@@ -1,8 +1,11 @@
----@type LibHunterPetInfo
-_G['LibPet'] = {}
-local LibPet = _G['LibPet']
+---@class LibHunterPetInfo
+local LibPet = _G.LibStub:NewLibrary("LibHunterPetInfo", 0)
+if not LibPet then
+    return
+end
+
 LibPet.version = '@project-version@@classic@'
-LibPet.tables = _G['PetInfo']
+
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
 local PetFamilySpells = _G.PetFamilySpells

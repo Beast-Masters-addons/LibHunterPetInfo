@@ -5,7 +5,9 @@ loadfile('../scripts/build_utils/utils/load_toc.lua')('../LibHunterPetInfo.toc',
 
 _G['test'] = {}
 local test = _G['test']
-local CurrentPet = _G['CurrentPet']
+
+---@type LibHunterPetCurrentPet
+local CurrentPet = _G.LibStub('LibHunterPetCurrentPet')
 
 function test.testInfo()
     local familyInfo = CurrentPet.info()
