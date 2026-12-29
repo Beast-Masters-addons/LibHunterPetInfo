@@ -1,12 +1,6 @@
+loadfile('../scripts/build_utils/wow_api/functions.lua')()
+loadfile('../scripts/build_utils/wow_api/frame.lua')()
 _G.BOOKTYPE_PET = "pet"
-
-function _G.GetSpellInfo(spellId)
-    if spellId == 17257 then
-        return 'Bite', 132278, 0, 0, 0, 17257
-    elseif spellId == 24497 then
-        return 'Arcane Resistance', 136096, 0, 0, 0, 24497
-    end
-end
 
 function _G.GetSpellBookItemInfo(index, bookType)
     if bookType == _G.BOOKTYPE_PET then
