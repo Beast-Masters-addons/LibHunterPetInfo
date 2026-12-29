@@ -84,6 +84,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["itIT"] = {
         [1] = "Wolf",
@@ -170,6 +171,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["ptBR"] = {
         [1] = "Wolf",
@@ -256,6 +258,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["frFR"] = {
         [1] = "Wolf",
@@ -342,6 +345,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["deDE"] = {
         [1] = "Wolf",
@@ -428,6 +432,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["esES"] = {
         [1] = "Wolf",
@@ -514,6 +519,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["ruRU"] = {
         [1] = "Wolf",
@@ -600,6 +606,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["koKR"] = {
         [1] = "Wolf",
@@ -686,6 +693,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["zhTW"] = {
         [1] = "Wolf",
@@ -772,6 +780,7 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
     ["zhCN"] = {
         [1] = "Wolf",
@@ -858,5 +867,6 @@ _G['PetFamilyNames'] = {
         [300] = "Mammoth",
         [302] = "Incubus",
         [303] = "Lesser Dragonkin",
+        [315] = "Whiptail",
     },
 }
