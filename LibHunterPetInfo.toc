@@ -5,6 +5,7 @@
 ## Notes: A library to get information about Hunter pets and their spells
 ## SavedVariables: BeastLoreData
 ## X-WoWI-ID: 25996
+## X-Wago-ID: aNDDQ4No
 ## IconTexture: Interface\Icons\ability_hunter_beastcall02
 
 ## Category: Libraries
