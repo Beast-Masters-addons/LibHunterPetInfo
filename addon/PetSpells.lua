@@ -10,7 +10,7 @@ local LibPet = _G.LibStub('LibHunterPetInfo')
 local text_utils = _G.LibStub('BMUtilsText')
 ---@type BMUtilsTable
 local table_utils = _G.LibStub('BMUtilsTable')
-
+--Data tables
 local PetSpellInfo = _G.PetSpellInfo
 local PetSpellRanks = _G.PetSpellRanks
 local PetSpellRanksId = _G.PetSpellRanksId
@@ -18,6 +18,8 @@ local PetSpellProperties = _G.PetSpellProperties
 local PetSpellTextureToID = _G.PetSpellTextureToID
 local PetFamilySpellsId = _G.PetFamilySpellsId
 local PetAbilitySource = _G.PetAbilitySource
+--Built-in functions
+local GetCraftIcon = _G.GetCraftIcon
 
 ---Get all hunter pet spells
 ---@param base_only boolean Only get base spells
@@ -220,7 +222,6 @@ function PetSpells.learnableByFamilies(spellIcon)
 end
 
 function PetSpells.getFamilySpells(familyId)
-    local familyInfo = LibPet.familyInfo(familyId)
     local spells = {}
     for _, spell in ipairs(PetFamilySpellsId[familyId]) do
         table.insert(spells, PetSpells.getSpellInfo(spell))
