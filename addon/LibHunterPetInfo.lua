@@ -13,8 +13,8 @@ local PetFamilies = _G.PetFamilies
 local PetProperties = _G.PetProperties
 local PetAbilitySource = _G.PetAbilitySource
 
-function LibPet.getFamilyNames()
-    return _G.LocalizedTables.getTable('PetFamilyNames')
+function LibPet.petFamilies()
+    return PetFamilies
 end
 
 function LibPet.familyInfo(familyId)
@@ -25,10 +25,6 @@ end
 
 function LibPet.familyName(familyId)
     return LibPet.familyInfo(familyId)['name']
-end
-
-function LibPet.getLocalizedFamilyName(familyId)
-    return _G.LocalizedTables.getValue('PetFamilyNames', familyId)
 end
 
 function LibPet.getDiet(familyId)

@@ -32,4 +32,4 @@ if __name__ == '__main__':
         pet_families[locale] = build.pet_families(locale)
         diets[locale] = build.pet_foods(locale)
     build.save(diets, 'PetDietLocale')
-    build.save(pet_families, 'PetFamilyNames')
+

@@ -5,7 +5,6 @@
     <Script file="classic\PetDietLocale.lua"/>
     <Script file="classic\PetFamilies.lua"/>
     <Script file="classic\PetFamilyMembers.lua"/>
-    <Script file="classic\PetFamilyNames.lua"/>
     <Script file="classic\PetFamilySpells.lua"/>
     <Script file="classic\PetProperties.lua"/>
     <Script file="classic\PetSpellInfo.lua"/>

@@ -2,5 +2,4 @@
     xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ..\FrameXML\UI.xsd">
     <Script file="mists\MapToZone.lua"/>
     <Script file="mists\PetDietLocale.lua"/>
-    <Script file="mists\PetFamilyNames.lua"/>
 </Ui>

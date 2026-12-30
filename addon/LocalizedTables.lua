@@ -4,7 +4,6 @@ local locale = _G.GetLocale()
 
 _G['LocalizedTableData'] = {
     PetDiet = _G['PetDietLocale'],
-    PetFamilyNames = _G['PetFamilyNames'],
 }
 
 function LocalizedTables.getTable(tableName)

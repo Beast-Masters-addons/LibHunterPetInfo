@@ -5,7 +5,6 @@
     <Script file="bcc\PetDietLocale.lua"/>
     <Script file="bcc\PetFamilies.lua"/>
     <Script file="bcc\PetFamilyMembers.lua"/>
-    <Script file="bcc\PetFamilyNames.lua"/>
     <Script file="bcc\PetFamilySpells.lua"/>
     <Script file="bcc\PetProperties.lua"/>
     <Script file="bcc\PetSpellInfo.lua"/>
