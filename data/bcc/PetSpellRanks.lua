@@ -190,9 +190,6 @@ _G['PetSpellRanks'] = {
         [3] = 26188,
         [4] = 27063,
     },
-    ["ability_hunter_ferociousinspiration"] = {
-        [1] = 34457,
-    },
     ["spell_fire_burnout"] = {
         [1] = 34889,
         [2] = 35323,
@@ -208,9 +205,18 @@ _G['PetSpellRanks'] = {
         [8] = 35297,
         [9] = 35298,
     },
+    ["spell_arcane_arcane04"] = {
+        [1] = 35346,
+    },
     ["spell_nature_corrosivebreath"] = {
         [1] = 35387,
         [2] = 35389,
         [3] = 35392,
+    },
+    ["spell_nature_guardianward"] = {
+        [1] = 25076,
+    },
+    ["spell_magic_lesserinvisibilty"] = {
+        [1] = 35698,
     },
 }

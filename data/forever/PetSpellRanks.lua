@@ -179,6 +179,9 @@ _G['PetSpellRanks'] = {
         [1] = 444678,
         [2] = 444681,
     },
+    ["ability_eyeoftheowl"] = {
+        [1] = 1263114,
+    },
     ["inv_misc_monsterclaw_03"] = {
         [1] = 1264494,
         [2] = 1264497,
