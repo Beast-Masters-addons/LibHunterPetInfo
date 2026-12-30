@@ -3,13 +3,11 @@
 
 ---@class ZoneInfo
 local ZoneInfo = _G.LibStub:NewLibrary("ZoneInfo", 0)
-
-local ZoneData = _G.ZoneData
-local MapToZone = _G.MapToZone
-
-function ZoneInfo.getZoneInfo(zoneId)
-    return ZoneData[zoneId]
+if not ZoneInfo then
+    return
 end
+
+local MapToZone = _G.MapToZone
 
 function ZoneInfo.getZoneId(mapId)
     local zoneId = MapToZone[mapId]
@@ -29,6 +27,3 @@ function ZoneInfo.getCurrentZoneId()
     return ZoneInfo.getZoneId(mapId)
 end
 
-function ZoneInfo.getZoneName(zoneId)
-    return _G.C_Map.GetAreaInfo(zoneId)
-end

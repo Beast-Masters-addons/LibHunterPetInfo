@@ -13,5 +13,4 @@
     <Script file="bcc\PetSpellRanks.lua"/>
     <Script file="bcc\PetSpellRanksId.lua"/>
     <Script file="bcc\PetSpellTextureToID.lua"/>
-    <Script file="bcc\ZoneData.lua"/>
 </Ui>
