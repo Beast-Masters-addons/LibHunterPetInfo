@@ -6,7 +6,6 @@ local ZoneInfo = _G.LibStub:NewLibrary("ZoneInfo", 0)
 
 local ZoneData = _G.ZoneData
 local MapToZone = _G.MapToZone
-local ZonesNameToId = _G.ZonesNameToId
 
 function ZoneInfo.getZoneInfo(zoneId)
     return ZoneData[zoneId]
@@ -32,10 +31,4 @@ end
 
 function ZoneInfo.getZoneName(zoneId)
     return _G.C_Map.GetAreaInfo(zoneId)
-end
-
----Get zone id by english name
----@param zoneName string
-function ZoneInfo.getZoneIdByName(zoneName)
-    return ZonesNameToId[zoneName]
 end

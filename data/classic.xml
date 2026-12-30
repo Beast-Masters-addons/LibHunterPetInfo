@@ -12,5 +12,4 @@
     <Script file="classic\PetSpellProperties.lua"/>
     <Script file="classic\PetSpellRanks.lua"/>
     <Script file="classic\ZoneData.lua"/>
-    <Script file="classic\ZonesNameToId.lua"/>
 </Ui>

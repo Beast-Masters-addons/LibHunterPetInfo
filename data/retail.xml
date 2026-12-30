@@ -12,5 +12,4 @@
     <Script file="retail\PetSpellProperties.lua"/>
     <Script file="retail\PetSpellRanks.lua"/>
     <Script file="retail\ZoneData.lua"/>
-    <Script file="retail\ZonesNameToId.lua"/>
 </Ui>
