@@ -163,8 +163,8 @@ end
 
 function PetSpells.idToName(localize)
     local idNames = {}
-    for id, spell in pairs(PetSpellProperties) do
-        if spell['rank'] == 1 or spell['rank'] == nil then
+    for id, spell in pairs(PetSpellInfo) do
+        if spell['rank'] == 1 or not spell['rank'] then
             if localize then
                 local info = _G.C_Spell.GetSpellInfo(id);
                 if info == nil then
@@ -183,12 +183,17 @@ function PetSpells.idToName(localize)
 end
 
 ---Check if the given spell is learnable by the given family
----@param spellIcon string
+---@param spell string|number
 ---@param family number
-function PetSpells.learnableByFamily(spellIcon, family)
+function PetSpells.learnableByFamily(spell, family)
+    if type(spell) == "string" then
+        spell = PetSpells.getSpellFromIcon(spell)
+    else
+        spell = PetSpells.getBaseSpellId(spell)
+    end
     local familyInfo = LibPet.familyInfo(family)
-    for _, icon in ipairs(familyInfo['spells']) do
-        if icon == spellIcon then
+    for _, spell_iter in ipairs(familyInfo['spells_id']) do
+        if spell_iter == spell then
             return true
         end
     end
@@ -276,10 +281,8 @@ function PetSpells.getKnownSpells()
         local craftName, rankText, craftType, _, _, trainingPointCost, requiredLevel = _G.GetCraftInfo(craftIndex);
         local rankNum
         if rankText then
-            _, _, rankNum = string.find(rankText, "(%d+)");
-            if (rankNum and tonumber(rankNum)) then
-                rankNum = tonumber(rankNum)
-            else
+            rankNum = tonumber(rankText:match('Rank (%d+)'))
+            if not rankNum then
                 --@debug@
                 print(('Unable to parse rank text %s for %s'):format(rankText, craftName))
                 --@end-debug@
