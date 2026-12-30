@@ -16,7 +16,7 @@ local PetSpellRanks = _G.PetSpellRanks
 local PetSpellRanksId = _G.PetSpellRanksId
 local PetSpellProperties = _G.PetSpellProperties
 local PetSpellTextureToID = _G.PetSpellTextureToID
-local PetFamilySpells=_G.PetFamilySpells
+local PetFamilySpellsId = _G.PetFamilySpellsId
 local PetAbilitySource = _G.PetAbilitySource
 
 ---Get all hunter pet spells
@@ -196,13 +196,17 @@ function PetSpells.learnableByFamily(spellIcon, family)
 end
 
 function PetSpells.learnableByFamilies(spellIcon)
+    local spellId
+    if type(spellIcon) == "string" then
+        spellId = PetSpells.getSpellFromIcon(spellIcon)
+    else
+        spellId = PetSpells.getBaseSpellId(spellIcon)
+    end
     local families = {}
-    for familyIcon, familySpells in pairs(PetFamilySpells) do
-        local familyInfo = LibPet.getFamilyInfoFromIcon(familyIcon)
-        for _, spellIcon_check in ipairs(familySpells) do
-            local spellInfo = PetSpells.getSpellPropertiesByIcon(spellIcon_check, 1)
-            if spellInfo['icon'] == spellIcon then
-                table.insert(families, familyInfo['id'])
+    for familyId, familySpells in pairs(PetFamilySpellsId) do
+        for _, family_spellId in ipairs(familySpells) do
+            if family_spellId == spellId then
+                table.insert(families, familyId)
                 break
             end
         end
@@ -213,8 +217,8 @@ end
 function PetSpells.getFamilySpells(familyId)
     local familyInfo = LibPet.familyInfo(familyId)
     local spells = {}
-    for _, spell in ipairs(familyInfo['spells']) do
-        table.insert(spells, PetSpells.getSpellPropertiesByIcon(spell, 1))
+    for _, spell in ipairs(PetFamilySpellsId[familyId]) do
+        table.insert(spells, PetSpells.getSpellInfo(spell))
     end
     return spells
 end

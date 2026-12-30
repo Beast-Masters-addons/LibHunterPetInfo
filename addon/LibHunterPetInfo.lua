@@ -9,6 +9,7 @@ LibPet.version = '@project-version@@classic@'
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
 local PetFamilySpells = _G.PetFamilySpells
+local PetFamilySpellsId = _G.PetFamilySpellsId
 local PetFamilies = _G.PetFamilies
 local PetProperties = _G.PetProperties
 local PetAbilitySource = _G.PetAbilitySource
@@ -20,6 +21,7 @@ end
 function LibPet.familyInfo(familyId)
     local family = PetFamilies[familyId]
     family['spells'] = PetFamilySpells[family['icon']]
+    family['spells_id'] = PetFamilySpellsId[familyId]
     return family
 end
 

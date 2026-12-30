@@ -6,6 +6,7 @@
     <Script file="classic\PetFamilies.lua"/>
     <Script file="classic\PetFamilyMembers.lua"/>
     <Script file="classic\PetFamilySpells.lua"/>
+    <Script file="classic\PetFamilySpellsId.lua"/>
     <Script file="classic\PetProperties.lua"/>
     <Script file="classic\PetSpellInfo.lua"/>
     <Script file="classic\PetSpellProperties.lua"/>

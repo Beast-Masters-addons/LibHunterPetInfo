@@ -6,6 +6,7 @@
     <Script file="wrath\PetFamilies.lua"/>
     <Script file="wrath\PetFamilyMembers.lua"/>
     <Script file="wrath\PetFamilySpells.lua"/>
+    <Script file="wrath\PetFamilySpellsId.lua"/>
     <Script file="wrath\PetProperties.lua"/>
     <Script file="wrath\PetSpellInfo.lua"/>
     <Script file="wrath\PetSpellProperties.lua"/>
