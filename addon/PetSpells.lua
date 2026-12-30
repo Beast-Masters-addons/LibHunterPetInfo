@@ -8,12 +8,14 @@ end
 local LibPet = _G.LibStub('LibHunterPetInfo')
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
+---@type BMUtilsTable
+local table_utils = _G.LibStub('BMUtilsTable')
 
 local PetSpellInfo = _G.PetSpellInfo
 local PetSpellRanks = _G.PetSpellRanks
 local PetSpellRanksId = _G.PetSpellRanksId
 local PetSpellProperties = _G.PetSpellProperties
-local PetSpellIconTextures = _G.PetSpellIconTextures
+local PetSpellTextureToID = _G.PetSpellTextureToID
 local PetFamilySpells=_G.PetFamilySpells
 local PetAbilitySource = _G.PetAbilitySource
 
@@ -42,6 +44,21 @@ function PetSpells.getSpellInfo(spellId)
         error(('Spell %s not found'):format(spellId))
     end
     return PetSpellInfo[spellId]
+end
+
+---Get spell id from icon texture and rank
+---@param iconTexture number Icon texture id
+---@param rank number Rank
+---@return number Spell id
+function PetSpells.getSpellIdFromTexture(iconTexture, rank)
+    local base_id = PetSpellTextureToID[iconTexture]
+    if not base_id then
+        error('ID not found for spell icon')
+    end
+    if not rank then
+        return base_id
+    end
+    return PetSpellRanksId[base_id][rank]
 end
 
 ---Get base spell id from superseding spell id
@@ -86,25 +103,35 @@ function PetSpells.getSpellProperties(spellId)
 end
 
 function PetSpells.getSpellPropertiesByIcon(spellIcon, rank)
-    assert(PetSpellRanks[spellIcon], 'Unknown spell icon: ' .. spellIcon)
-    assert(PetSpellRanks[spellIcon][rank], ('Invalid rank %d for spell %s'):format(rank or 0, spellIcon))
-    local spellId = PetSpellRanks[spellIcon][rank]
+    local spellId = PetSpells.getSpellFromIcon(spellIcon, rank)
     return PetSpells.getSpellProperties(spellId)
 end
 
----Get spell from icon and rank
+---Get spell from icon name and rank
 ---@param icon string
----@param rank string
+---@param rank string Rank (optional, defaults to 1)
 ---@return string spellId, spellName, GetSpellInfo
 function PetSpells.getSpellFromIcon(icon, rank)
-    local ranks = PetSpells.getSpellRanks(icon)
-    assert(ranks[rank], ('Invalid rank %d'):format(rank))
-    local spellInfo = _G.C_Spell.GetSpellInfo(ranks[rank])
-    return ranks[rank], spellInfo['name'], spellInfo['iconID']
+    for _, spell in pairs(PetSpellInfo) do
+        if spell['icon'] == icon and spell['rank'] == (rank or 1) then
+            return spell['SpellID'], spell['name'], spell['texture']
+        end
+    end
+    error(('Spell with icon %s and rank %s not found'):format(icon, rank or 1))
 end
 
 function PetSpells.getSpellIconFromTexture(texture)
-    return PetSpellIconTextures[texture]
+    for _, spell in pairs(PetSpellInfo) do
+        if spell['texture'] == texture then
+            return spell['icon']
+        end
+    end
+    error('Texture not found')
+end
+
+function PetSpells.getSpellFromTexture(texture, rank)
+    local spellId = PetSpells.getSpellIdFromTexture(texture, rank)
+    return PetSpells.getSpellInfo(spellId)
 end
 
 --/dump PetSkills.getSkillSource('ability_druid_supriseattack', 1)
@@ -261,13 +288,11 @@ function PetSpells.getKnownSpells()
             rankNum = 1
         end
 
-        local spellIcon = PetSpells.getSpellIconFromTexture(_G.GetCraftIcon(craftIndex))
-        if spells[spellIcon] == nil then
-            spells[spellIcon] = {}
-        end
+        local spell = PetSpells.getSpellFromTexture(GetCraftIcon(craftIndex), rankNum)
 
-        spells[spellIcon][rankNum] = {
-            ['spellIcon'] = spellIcon,
+        table_utils.subTableCheck(spells, spell['icon'], rankNum)
+        spells[spell['icon']][rankNum] = {
+            ['spellIcon'] = spell['icon'],
             ['rankNum'] = rankNum,
             ['spellname'] = craftName,
             ['petKnows'] = craftType == 'used',

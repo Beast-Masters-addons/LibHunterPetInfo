@@ -8,10 +8,10 @@
     <Script file="bcc\PetFamilyNames.lua"/>
     <Script file="bcc\PetFamilySpells.lua"/>
     <Script file="bcc\PetProperties.lua"/>
-    <Script file="bcc\PetSpellIconTextures.lua"/>
     <Script file="bcc\PetSpellInfo.lua"/>
     <Script file="bcc\PetSpellProperties.lua"/>
     <Script file="bcc\PetSpellRanks.lua"/>
     <Script file="bcc\PetSpellRanksId.lua"/>
+    <Script file="bcc\PetSpellTextureToID.lua"/>
     <Script file="bcc\ZoneData.lua"/>
 </Ui>

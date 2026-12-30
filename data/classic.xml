@@ -8,10 +8,10 @@
     <Script file="classic\PetFamilyNames.lua"/>
     <Script file="classic\PetFamilySpells.lua"/>
     <Script file="classic\PetProperties.lua"/>
-    <Script file="classic\PetSpellIconTextures.lua"/>
     <Script file="classic\PetSpellInfo.lua"/>
     <Script file="classic\PetSpellProperties.lua"/>
     <Script file="classic\PetSpellRanks.lua"/>
     <Script file="classic\PetSpellRanksId.lua"/>
+    <Script file="classic\PetSpellTextureToID.lua"/>
     <Script file="classic\ZoneData.lua"/>
 </Ui>

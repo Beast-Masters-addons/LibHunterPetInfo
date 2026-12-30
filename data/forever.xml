@@ -12,5 +12,6 @@
     <Script file="forever\PetSpellProperties.lua"/>
     <Script file="forever\PetSpellRanks.lua"/>
     <Script file="forever\PetSpellRanksId.lua"/>
+    <Script file="forever\PetSpellTextureToID.lua"/>
     <Script file="forever\ZoneData.lua"/>
 </Ui>

@@ -8,7 +8,6 @@
     <Script file="retail\PetFamilyNames.lua"/>
     <Script file="retail\PetFamilySpells.lua"/>
     <Script file="retail\PetProperties.lua"/>
-    <Script file="retail\PetSpellIconTextures.lua"/>
     <Script file="retail\PetSpellProperties.lua"/>
     <Script file="retail\ZoneData.lua"/>
 </Ui>
