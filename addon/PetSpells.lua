@@ -56,6 +56,15 @@ function PetSpells.getBaseSpellId(spellId)
     end
 end
 
+---Get spell info for a given spell id and rank
+---@return table
+function PetSpells.getSpellRank(baseSpellId, rank)
+    assert(PetSpellRanksId[baseSpellId], 'Invalid spell')
+    assert(PetSpellRanksId[baseSpellId][rank], 'Invalid rank')
+    local spellId = PetSpellRanksId[baseSpellId][rank]
+    return PetSpells.getSpellInfo(spellId)
+end
+
 ---Get all ranks for a given spell
 ---@param spell number|string Base spell id or icon
 ---@return table Spell ranks

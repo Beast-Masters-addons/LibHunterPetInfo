@@ -8,10 +8,16 @@ local test = _G['test']
 ---@type LibHunterPetSpells
 local PetSpells = _G.LibStub('LibHunterPetSpells')
 
+function test.testGetSpellInfo()
+    local spell = PetSpells.getSpellInfo(16829)
+    lu.assertEquals(spell['rank'], 3)
+    lu.assertEquals(spell['icon'], 'ability_druid_rake')
+end
+
 function test.testGetSpellRank()
-    local rank, icon = PetSpells.getSpellRank(16829)
-    lu.assertEquals(rank, 3)
-    lu.assertEquals(icon, 'ability_druid_rake')
+    local spell = PetSpells.getSpellRank(16827, 3)
+    lu.assertEquals(spell['rank'], 3)
+    lu.assertEquals(spell['icon'], 'ability_druid_rake')
 end
 
 function test.testGetSpellRanks()
