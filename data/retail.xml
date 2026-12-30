@@ -10,6 +10,5 @@
     <Script file="retail\PetProperties.lua"/>
     <Script file="retail\PetSpellIconTextures.lua"/>
     <Script file="retail\PetSpellProperties.lua"/>
-    <Script file="retail\PetSpellRanks.lua"/>
     <Script file="retail\ZoneData.lua"/>
 </Ui>

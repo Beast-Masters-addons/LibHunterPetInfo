@@ -10,6 +10,7 @@ local LibPet = _G.LibStub('LibHunterPetInfo')
 local text_utils = _G.LibStub('BMUtilsText')
 
 local PetSpellRanks = _G.PetSpellRanks
+local PetSpellRanksId = _G.PetSpellRanksId
 local PetSpellProperties = _G.PetSpellProperties
 local PetSpellIconTextures = _G.PetSpellIconTextures
 local PetFamilySpells=_G.PetFamilySpells
@@ -28,8 +29,15 @@ function PetSpells.getSpellRank(spellId)
     end
 end
 
-function PetSpells.getSpellRanks(spellIcon)
-    return PetSpellRanks[spellIcon]
+---Get all ranks for a given spell
+---@param spell number|string Base spell id or icon
+---@return table Spell ranks
+function PetSpells.getSpellRanks(spell)
+    if type(spell) == "number" then
+        return PetSpellRanksId[spell]
+    else
+        return PetSpellRanks[spell]
+    end
 end
 
 function PetSpells.getSpellProperties(spellId)

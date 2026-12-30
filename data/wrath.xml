@@ -11,5 +11,6 @@
     <Script file="wrath\PetSpellIconTextures.lua"/>
     <Script file="wrath\PetSpellProperties.lua"/>
     <Script file="wrath\PetSpellRanks.lua"/>
+    <Script file="wrath\PetSpellRanksId.lua"/>
     <Script file="wrath\ZoneData.lua"/>
 </Ui>

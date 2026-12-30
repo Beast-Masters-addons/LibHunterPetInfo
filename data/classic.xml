@@ -11,5 +11,6 @@
     <Script file="classic\PetSpellIconTextures.lua"/>
     <Script file="classic\PetSpellProperties.lua"/>
     <Script file="classic\PetSpellRanks.lua"/>
+    <Script file="classic\PetSpellRanksId.lua"/>
     <Script file="classic\ZoneData.lua"/>
 </Ui>

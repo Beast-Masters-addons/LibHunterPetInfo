@@ -11,5 +11,6 @@
     <Script file="bcc\PetSpellIconTextures.lua"/>
     <Script file="bcc\PetSpellProperties.lua"/>
     <Script file="bcc\PetSpellRanks.lua"/>
+    <Script file="bcc\PetSpellRanksId.lua"/>
     <Script file="bcc\ZoneData.lua"/>
 </Ui>
