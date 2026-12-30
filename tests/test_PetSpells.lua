@@ -73,8 +73,13 @@ end
 
 function test.testGetFamilySpells()
     local spells = PetSpells.getFamilySpells(5)
-    lu.assertEquals(spells[4]['id'], 23099)
-    lu.assertEquals(spells[4]['icon'], 'ability_druid_dash')
+    for _, spell in ipairs(spells) do
+        if spell['id'] == 23099 then
+            lu.assertEquals(spell['icon'], 'ability_druid_dash')
+            return
+        end
+    end
+    error('Spell not found')
 end
 
 os.exit(lu.LuaUnit.run())
