@@ -9,6 +9,7 @@ local LibPet = _G.LibStub('LibHunterPetInfo')
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
 
+local PetSpellInfo = _G.PetSpellInfo
 local PetSpellRanks = _G.PetSpellRanks
 local PetSpellRanksId = _G.PetSpellRanksId
 local PetSpellProperties = _G.PetSpellProperties
@@ -16,16 +17,42 @@ local PetSpellIconTextures = _G.PetSpellIconTextures
 local PetFamilySpells=_G.PetFamilySpells
 local PetAbilitySource = _G.PetAbilitySource
 
---/dump PetSkills.getSpellRank(16829)
----Get spell rank and icon
----@param spellId number
-function PetSpells.getSpellRank(spellId)
-    for icon, ranks in pairs(PetSpellRanks) do
-        for rank, spellId_check in pairs(ranks) do
-            if spellId == spellId_check then
-                return rank, icon
+---Get all hunter pet spells
+---@param base_only boolean Only get base spells
+---@return table Spell information
+function PetSpells.getAllSpells(base_only)
+    if not base_only then
+        return PetSpellInfo
+    else
+        local spells = {}
+        for spellId, spell in pairs(PetSpellInfo) do
+            if spell['rank'] == 1 then
+                table.insert(spells, spellId, spell)
             end
         end
+        return spells
+    end
+end
+
+---Get spell info from spell id
+---@param spellId number
+---@return table Spell info
+function PetSpells.getSpellInfo(spellId)
+    if not PetSpellInfo[spellId] then
+        error(('Spell %s not found'):format(spellId))
+    end
+    return PetSpellInfo[spellId]
+end
+
+---Get base spell id from superseding spell id
+---@param spellId number
+---@return number Base spell id
+function PetSpells.getBaseSpellId(spellId)
+    local spell = PetSpells.getSpellInfo(spellId)
+    if spell['rank'] == 1 then
+        return spell['SpellID']
+    else
+        return spell['BaseSpellID']
     end
 end
 

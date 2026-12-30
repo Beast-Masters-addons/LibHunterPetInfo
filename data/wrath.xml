@@ -9,6 +9,7 @@
     <Script file="wrath\PetFamilySpells.lua"/>
     <Script file="wrath\PetProperties.lua"/>
     <Script file="wrath\PetSpellIconTextures.lua"/>
+    <Script file="wrath\PetSpellInfo.lua"/>
     <Script file="wrath\PetSpellProperties.lua"/>
     <Script file="wrath\PetSpellRanks.lua"/>
     <Script file="wrath\PetSpellRanksId.lua"/>

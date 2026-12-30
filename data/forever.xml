@@ -8,6 +8,7 @@
     <Script file="forever\PetFamilySpells.lua"/>
     <Script file="forever\PetFamilySpellsId.lua"/>
     <Script file="forever\PetProperties.lua"/>
+    <Script file="forever\PetSpellInfo.lua"/>
     <Script file="forever\PetSpellProperties.lua"/>
     <Script file="forever\PetSpellRanks.lua"/>
     <Script file="forever\PetSpellRanksId.lua"/>
