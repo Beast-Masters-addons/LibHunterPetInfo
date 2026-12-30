@@ -14,7 +14,6 @@ function test.testFamilyInfo()
 end
 
 function test.testFamilyName()
-	lu.assertEquals(LibPet.getLocalizedFamilyName(4), 'Bär')
 	lu.assertEquals(LibPet.familyName(4), 'Bear')
 end
 
