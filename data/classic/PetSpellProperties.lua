@@ -14,7 +14,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_cower",
         ["icon_texture"] = 132118,
         ["passive"] = false,
-        ["source"] = { 2042, 1199, 1553, 3035, 3121, 2957, 3068, 2070, 2321, 3246 },
+        ["source"] = { 1199, 2042, 1553, 3035, 3121, 2957, 3068, 2070, 2321, 3246 },
     },
     [1753] = {
         ["cat"] = -3,
@@ -31,7 +31,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_cower",
         ["icon_texture"] = 132118,
         ["passive"] = false,
-        ["source"] = { 3241, 3245, 2323, 2237, 4067, 2384 },
+        ["source"] = { 3241, 3245, 2237, 2323, 2384, 4067 },
     },
     [1754] = {
         ["cat"] = -3,
@@ -48,7 +48,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_cower",
         ["icon_texture"] = 132118,
         ["passive"] = false,
-        ["source"] = { 4126, 2385, 4538, 683, 681, 4539, 736 },
+        ["source"] = { 4126, 2385, 4538, 681, 683, 4539, 736 },
     },
     [1755] = {
         ["cat"] = -3,
@@ -65,7 +65,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_cower",
         ["icon_texture"] = 132118,
         ["passive"] = false,
-        ["source"] = { 2731, 4861, 2732 },
+        ["source"] = { 2731, 2732, 4861 },
     },
     [1756] = {
         ["cat"] = -3,
@@ -116,7 +116,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_rake",
         ["icon_texture"] = 132140,
         ["passive"] = false,
-        ["source"] = { 7456, 7445 },
+        ["source"] = { 7445, 7456 },
     },
     [3010] = {
         ["cat"] = -3,
@@ -320,7 +320,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_hunter_pet_boar",
         ["icon_texture"] = 132184,
         ["passive"] = false,
-        ["source"] = { 1984, 3098, 1985, 2966, 708, 2954, 1125, 3099, 1126, 390, 1127, 524, 113, 3100, 330, 1689, 3225, 119, 1190 },
+        ["source"] = { 1984, 3098, 1985, 2966, 708, 2954, 1125, 1126, 3099, 1127, 113, 390, 524, 3100, 1689, 330, 119, 1190, 3225 },
     },
     [14916] = {
         ["cat"] = -3,
@@ -456,7 +456,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_rake",
         ["icon_texture"] = 132140,
         ["passive"] = false,
-        ["source"] = { 3124, 3281, 3106, 1995, 1196 },
+        ["source"] = { 3124, 3281, 1995, 3106, 1196 },
     },
     [16828] = {
         ["cat"] = -3,
@@ -473,7 +473,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_rake",
         ["icon_texture"] = 132140,
         ["passive"] = false,
-        ["source"] = { 822, 1997, 3108, 3127, 1961, 5823, 1778, 2163, 1130, 2232 },
+        ["source"] = { 1997, 822, 3108, 3127, 1778, 1961, 2163, 5823, 1130, 2232 },
     },
     [16829] = {
         ["cat"] = -3,
@@ -541,7 +541,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_rake",
         ["icon_texture"] = 132140,
         ["passive"] = false,
-        ["source"] = { 5422, 922, 5268, 731, 5352, 1088 },
+        ["source"] = { 5422, 922, 5268, 1088, 5352, 731 },
     },
     [17253] = {
         ["cat"] = -3,
@@ -558,7 +558,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_racial_cannibalize",
         ["icon_texture"] = 132278,
         ["passive"] = false,
-        ["source"] = { 1509, 1505, 2958, 1688, 1994, 30, 1138, 2959, 1922, 1999, 1131, 3110 },
+        ["source"] = { 1509, 1505, 1688, 1994, 2958, 30, 1138, 1131, 1922, 1999, 2959, 3110 },
     },
     [17255] = {
         ["cat"] = -3,
@@ -575,7 +575,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_racial_cannibalize",
         ["icon_texture"] = 132278,
         ["passive"] = false,
-        ["source"] = { 1133, 2000, 1555, 118, 2960, 1195, 2001, 834, 1765, 1132, 833, 7319, 1693, 442, 3461 },
+        ["source"] = { 1133, 2000, 118, 1555, 2960, 1132, 1195, 1765, 2001, 834, 833, 7319, 1693, 3461, 442 },
     },
     [17256] = {
         ["cat"] = -3,
@@ -592,7 +592,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_racial_cannibalize",
         ["icon_texture"] = 132278,
         ["passive"] = false,
-        ["source"] = { 1923, 4005, 1185, 5053, 505, 3823, 4006, 14266, 3653, 2350, 11921, 569, 2476, 616, 521, 4824, 14279 },
+        ["source"] = { 1923, 4005, 1185, 5053, 14266, 3823, 4006, 505, 2350, 3653, 11921, 569, 2476, 4824, 521, 616, 14279 },
     },
     [17257] = {
         ["cat"] = -3,
@@ -609,7 +609,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_racial_cannibalize",
         ["icon_texture"] = 132278,
         ["passive"] = false,
-        ["source"] = { 1112, 2349, 628, 4887, 2089, 1258, 2348, 4825, 574, 3825, 3821, 2408, 14223 },
+        ["source"] = { 1112, 2349, 628, 1258, 2089, 4887, 2348, 4825, 3825, 574, 3821, 2408, 14223 },
     },
     [17258] = {
         ["cat"] = -3,
@@ -626,7 +626,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_racial_cannibalize",
         ["icon_texture"] = 132278,
         ["passive"] = false,
-        ["source"] = { 2563, 4143, 2727, 4341, 2565, 4413, 4396, 4411, 4344, 4412 },
+        ["source"] = { 2563, 4143, 2565, 2727, 4341, 4413, 4396, 4411, 4344, 4412 },
     },
     [17259] = {
         ["cat"] = -3,
@@ -643,7 +643,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_racial_cannibalize",
         ["icon_texture"] = 132278,
         ["passive"] = false,
-        ["source"] = { 2753, 14233, 4345, 5286, 769, 1087, 4400, 8211, 5356, 4841, 8762, 8959, 14339 },
+        ["source"] = { 2753, 14233, 4345, 5286, 769, 1087, 4400, 5356, 8211, 4841, 8762, 8959, 14339 },
     },
     [17260] = {
         ["cat"] = -3,
@@ -660,7 +660,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_racial_cannibalize",
         ["icon_texture"] = 132278,
         ["passive"] = false,
-        ["source"] = { 8277, 2505, 8933, 3581, 2681, 8961, 8213, 6585, 1817, 1824 },
+        ["source"] = { 8277, 2505, 2681, 3581, 8933, 8213, 8961, 6585, 1817, 1824 },
     },
     [17261] = {
         ["cat"] = -3,
@@ -694,7 +694,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_dash",
         ["icon_texture"] = 132120,
         ["passive"] = false,
-        ["source"] = { 976, 682, 4688, 4304, 2727, 4950, 767, 4662, 2728, 2850, 729, 2729 },
+        ["source"] = { 682, 976, 4304, 4688, 2727, 4950, 767, 2728, 2850, 4662, 729, 2729 },
     },
     [23109] = {
         ["cat"] = -3,
@@ -711,7 +711,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_druid_dash",
         ["icon_texture"] = 132120,
         ["passive"] = false,
-        ["source"] = { 5286, 2734, 728, 5425, 2730, 8211, 1713, 8208, 731, 5426, 2926, 5427 },
+        ["source"] = { 2734, 5286, 728, 5425, 1713, 2730, 8211, 731, 8208, 5426, 2926, 5427 },
     },
     [23110] = {
         ["cat"] = -3,
@@ -779,7 +779,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "spell_shadow_burningspirit",
         ["icon_texture"] = 136126,
         ["passive"] = false,
-        ["source"] = { 1809, 7099, 8927, 5708, 8299, 7098, 14343, 8600, 7455, 2931, 7456 },
+        ["source"] = { 1809, 7099, 8927, 5708, 14343, 7098, 8299, 8600, 7455, 2931, 7456 },
     },
     [23992] = {
         ["cat"] = -3,
@@ -1357,7 +1357,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_hunter_pet_bat",
         ["icon_texture"] = 132182,
         ["passive"] = false,
-        ["source"] = { 7097, 8927, 1809 },
+        ["source"] = { 7097, 1809, 8927 },
     },
     [24579] = {
         ["cat"] = -3,
@@ -1391,7 +1391,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_poisonsting",
         ["icon_texture"] = 132274,
         ["passive"] = false,
-        ["source"] = { 4696, 4140, 4139, 7078, 5937, 4699 },
+        ["source"] = { 4696, 4140, 4139, 5937, 7078, 4699 },
     },
     [24586] = {
         ["cat"] = -3,
@@ -1408,7 +1408,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_poisonsting",
         ["icon_texture"] = 132274,
         ["passive"] = false,
-        ["source"] = { 5422, 7405, 5423, 7803, 5424, 5988, 8926, 9691, 9695, 11735 },
+        ["source"] = { 5422, 7405, 5423, 5424, 7803, 5988, 8926, 9691, 11735, 9695 },
     },
     [24587] = {
         ["cat"] = -3,
@@ -1425,7 +1425,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_poisonsting",
         ["icon_texture"] = 132274,
         ["passive"] = false,
-        ["source"] = { 14476, 11736, 9698, 11737 },
+        ["source"] = { 11736, 14476, 9698, 11737 },
     },
     [24597] = {
         ["cat"] = -3,
@@ -1629,7 +1629,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "spell_nature_lightning",
         ["icon_texture"] = 136048,
         ["passive"] = false,
-        ["source"] = { 8336, 5291, 5349, 5708 },
+        ["source"] = { 5291, 5349, 8336, 5708 },
     },
     [25012] = {
         ["cat"] = -3,
@@ -1713,7 +1713,7 @@ _G['PetSpellProperties'] = {
         ["icon"] = "ability_hunter_pet_boar",
         ["icon_texture"] = 132184,
         ["passive"] = false,
-        ["source"] = { 454, 157, 1191, 1192, 547 },
+        ["source"] = { 454, 1191, 157, 1192, 547 },
     },
     [26178] = {
         ["cat"] = -3,
