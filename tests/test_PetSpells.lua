@@ -80,7 +80,7 @@ end
 function test.testGetFamilySpells()
     local spells = PetSpells.getFamilySpells(5)
     for _, spell in ipairs(spells) do
-        if spell['id'] == 23099 then
+        if spell['SpellID'] == 23099 then
             lu.assertEquals(spell['icon'], 'ability_druid_dash')
             return
         end
