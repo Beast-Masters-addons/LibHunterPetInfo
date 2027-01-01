@@ -7,29 +7,36 @@ from build_utils.utils.tables.WoWBuildUtils import WoWBuildUtils
 
 
 class Petopia(WoWBuildUtils):
-    def __init__(self):
-        data_folder = os.path.join(os.path.dirname(__file__), '..', 'data', os.getenv('GAME_VERSION'))
-        super().__init__(data_folder)
-        self.css_class = 'classic'
-        if self.game_version == 'retail':
-            print('Get Petopia Retail')
-            self.abilities_url = 'https://www.wow-petopia.com/abilities.php'
-            self.families_url = 'https://www.wow-petopia.com'
-        elif self.game_version == 'wrath':
-            print('Get Petopia WotLK')
-            self.abilities_url = 'https://www.wow-petopia.com/classic_lk/abilities.php'
-            self.families_url = 'https://www.wow-petopia.com/classic_lk/'
-            self.css_class = 'classic lk'
-        elif self.game_version == 'bcc':
-            print('Get Petopia TBC')
-            self.abilities_url = 'https://www.wow-petopia.com/classic_bc/abilities.php'
-            self.families_url = 'https://www.wow-petopia.com/classic_bc/'
-        elif self.game_version == 'classic':
-            print('Get Petopia Classic')
-            self.abilities_url = 'https://www.wow-petopia.com/classic/abilities.php'
-            self.families_url = 'https://www.wow-petopia.com/classic/'
+    _abilities_url = {
+        'classic': 'https://www.wow-petopia.com/classic/abilities.php',
+        'forever': 'https://www.wow-petopia.com/forever/abilities.php',
+        'bcc': 'https://www.wow-petopia.com/classic_bc/abilities.php',
+        'wrath': 'https://www.wow-petopia.com/classic_lk/abilities.php',
+        'retail': 'https://www.wow-petopia.com/abilities.php',
+    }
+
+    _families_url = {
+        'classic': 'https://www.wow-petopia.com/classic/',
+        'forever': 'https://www.wow-petopia.com/forever/',
+        'bcc': 'https://www.wow-petopia.com/classic_bc/',
+        'wrath': 'https://www.wow-petopia.com/classic_lk/',
+        'retail': 'https://www.wow-petopia.com',
+    }
+
+    @property
+    def abilities_url(self):
+        return self._abilities_url.get(self.game_version)
+
+    @property
+    def families_url(self):
+        return self._families_url.get(self.game_version)
+
+    @property
+    def css_class(self):
+        if self.game_version == 'wrath':
+            return 'classic lk'
         else:
-            raise RuntimeError('Petopia link not found for game version "%s"' % self.game_version)
+            return 'classic'
 
     def spells(self):
         response = self.get(self.abilities_url)
