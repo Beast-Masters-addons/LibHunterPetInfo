@@ -9,7 +9,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6280,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6281] = {
@@ -22,7 +22,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6280,
         ["passive"] = true,
-        ["level"] = 1,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6282] = {
@@ -35,7 +35,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6280,
         ["passive"] = true,
-        ["level"] = 1,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6283] = {
@@ -48,7 +48,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6280,
         ["passive"] = true,
-        ["level"] = 1,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6286] = {
@@ -61,7 +61,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6280,
         ["passive"] = true,
-        ["level"] = 1,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6311] = {
@@ -74,7 +74,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6311,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6314] = {
@@ -87,7 +87,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6311,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6315] = {
@@ -100,7 +100,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6311,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6316] = {
@@ -113,7 +113,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6311,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6317] = {
@@ -126,7 +126,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6311,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6328] = {
@@ -139,7 +139,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6328,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6331] = {
@@ -152,7 +152,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6328,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6332] = {
@@ -165,7 +165,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6328,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6333] = {
@@ -178,7 +178,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6328,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6334] = {
@@ -191,7 +191,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6328,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6443] = {
@@ -204,7 +204,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6443,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6444] = {
@@ -217,7 +217,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6443,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6445] = {
@@ -230,7 +230,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6443,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6446] = {
@@ -243,7 +243,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6443,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [6447] = {
@@ -256,7 +256,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 6443,
         ["passive"] = true,
-        ["level"] = nil,
+        ["level"] = 0,
         ["SkillLine"] = 270,
     },
     [17253] = {
@@ -633,7 +633,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 23992,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 40,
         ["SkillLine"] = 270,
     },
     [24445] = {
@@ -867,7 +867,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 1,
         ["SkillLine"] = 270,
     },
     [4188] = {
@@ -880,7 +880,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 12,
         ["SkillLine"] = 270,
     },
     [4189] = {
@@ -893,7 +893,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 18,
         ["SkillLine"] = 270,
     },
     [4190] = {
@@ -906,7 +906,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 24,
         ["SkillLine"] = 270,
     },
     [4191] = {
@@ -919,7 +919,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 30,
         ["SkillLine"] = 270,
     },
     [4192] = {
@@ -932,7 +932,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 36,
         ["SkillLine"] = 270,
     },
     [4193] = {
@@ -945,7 +945,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 42,
         ["SkillLine"] = 270,
     },
     [4194] = {
@@ -958,7 +958,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 48,
         ["SkillLine"] = 270,
     },
     [5041] = {
@@ -971,7 +971,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 54,
         ["SkillLine"] = 270,
     },
     [24577] = {
@@ -1036,7 +1036,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 1,
         ["SkillLine"] = 270,
     },
     [24549] = {
@@ -1049,7 +1049,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 12,
         ["SkillLine"] = 270,
     },
     [24550] = {
@@ -1062,7 +1062,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 18,
         ["SkillLine"] = 270,
     },
     [24551] = {
@@ -1075,7 +1075,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 24,
         ["SkillLine"] = 270,
     },
     [24552] = {
@@ -1088,7 +1088,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 30,
         ["SkillLine"] = 270,
     },
     [24553] = {
@@ -1101,7 +1101,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 36,
         ["SkillLine"] = 270,
     },
     [24554] = {
@@ -1114,7 +1114,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 42,
         ["SkillLine"] = 270,
     },
     [24555] = {
@@ -1127,7 +1127,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 48,
         ["SkillLine"] = 270,
     },
     [24586] = {
@@ -1387,7 +1387,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 54,
         ["SkillLine"] = 270,
     },
     [24630] = {
@@ -1400,7 +1400,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 24545,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 60,
         ["SkillLine"] = 270,
     },
     [5042] = {
@@ -1413,7 +1413,7 @@ _G['PetSpellInfo2'] = {
         ["MinSkillLineRank"] = 1,
         ["BaseSpellID"] = 4187,
         ["passive"] = true,
-        ["level"] = 0,
+        ["level"] = 60,
         ["SkillLine"] = 270,
     },
     [24640] = {
