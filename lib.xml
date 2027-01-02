@@ -8,4 +8,5 @@
     <Script file="addon\PetSpells.lua"/>
     <Script file="addon\CurrentPet.lua"/>
     <Script file="addon\ZoneInfo.lua"/>
+    <Script file="addon\PetTraining.lua" />
 </Ui>
