@@ -17,7 +17,7 @@ local PetSpellRanksId = _G.PetSpellRanksId
 local PetSpellProperties = _G.PetSpellProperties
 local PetSpellTextureToID = _G.PetSpellTextureToID
 local PetFamilySpellsId = _G.PetFamilySpellsId
-local PetAbilitySource = _G.PetAbilitySource
+local PetSpellSources = _G['PetSpellSources' .. project]
 --Built-in functions
 local GetCraftIcon = _G.GetCraftIcon
 
@@ -136,18 +136,12 @@ function PetSpells.getSpellFromTexture(texture, rank)
     return PetSpells.getSpellInfo(spellId)
 end
 
---/dump PetSkills.getSkillSource('ability_druid_supriseattack', 1)
-function PetSpells.getSkillSource(icon, rank)
-    if rank == nil then
-        rank = 1
-    end
-    if PetAbilitySource[icon] == nil then
-        --@debug@
-        print('No source information for ' .. icon)
-        --@end-debug@
-        return
-    end
-    return PetAbilitySource[icon][rank]
+---Get spell sources
+---@param spellId number
+---@return table
+function PetSpells.getSpellSources(spellId)
+    --assert(PetSpellSources[spellId], 'Spell source not found')
+    return PetSpellSources[spellId]
 end
 
 function PetSpells.generateNamesToIcons()
@@ -234,25 +228,22 @@ function PetSpells.getPetsWithSpell(spellId, zone)
     assert(spellId > 0, 'spellId is zero')
     assert(zone > 0, 'zone is zero')
     --utils:printf('Get pets with spell %d in zone %d', spellId, zone)
-    local spell = PetSpells.getSpellProperties(spellId)
-    if spell['source'] == nil then
+    local sources = PetSpells.getSpellSources(spellId)
+    if sources == nil then
         print('No source for spellId ' .. spellId)
         return {}
     end
-    if type(spell['source']) ~= 'table' then
-        print(('%s source is %s'):format(spellId, spell['source']))
-        --return spell['source']
+    if type(sources) ~= 'table' then
         return {}
     end
 
-    assert(spell, 'No info found for spellId ' .. spellId)
     local pets = {}
     if zone == nil then
-        for _, petId in ipairs(spell['source']) do
+        for _, petId in ipairs(sources) do
             table.insert(pets, LibPet.petProperties(petId))
         end
     else
-        for _, petId in ipairs(spell['source']) do
+        for _, petId in ipairs(sources) do
             local petInfo = LibPet.petProperties(petId)
             if petInfo ~= nil then
                 for _, zone_check in ipairs(petInfo['location']) do

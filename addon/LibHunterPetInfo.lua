@@ -5,6 +5,7 @@ if not LibPet then
 end
 
 LibPet.version = '@project-version@@classic@'
+local project = _G.WOW_PROJECT_ID
 
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
@@ -12,7 +13,7 @@ local PetFamilySpells = _G.PetFamilySpells
 local PetFamilySpellsId = _G.PetFamilySpellsId
 local PetFamilies = _G.PetFamilies
 local PetProperties = _G.PetProperties
-local PetAbilitySource = _G.PetAbilitySource
+local PetSpellSources = _G['PetSpellSources' .. project]
 
 function LibPet.petFamilies()
     return PetFamilies
@@ -91,22 +92,21 @@ function LibPet.zonePets(zoneId)
     end
 end
 
---/dump _G['LibPet'].petSkills(683)
-function LibPet.petSkills(npcId)
-	assert(npcId, 'Missing NPC id')
-	local skills = {}
-    for spellIcon, skill in pairs(PetAbilitySource) do
-		for rankKey, npcList in ipairs(skill) do
-			if type(npcList) == 'table' then
-				for _, npc in ipairs(npcList) do
-					if npc==npcId then
-						--print('Skill: '..skillKey, 'Rank: '..rankKey)
-						skills[spellIcon] = rankKey
-					end
-				end
-			end
-		end
-	end
+---Get spells the given pet knows
+---@param npcId number
+---@return table List of spell ids
+function LibPet.petSpells(npcId)
+    assert(npcId, 'Missing NPC id')
+    local skills = {}
+    for spellId, npcList in pairs(PetSpellSources) do
+        if type(npcList) == 'table' then
+            for _, npc in ipairs(npcList) do
+                if npc == npcId then
+                    table.insert(skills, spellId)
+                end
+            end
+        end
+    end
     if next(skills) ~= nil then
         return skills
     end
