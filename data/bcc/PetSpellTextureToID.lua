@@ -1,5 +1,5 @@
 ---Icon texture to base spell ID
-_G['PetSpellTextureToID'] = {
+_G['PetSpellTextureToID5'] = {
     [132091] = 6280,
     [132136] = 6311,
     [132156] = 6328,

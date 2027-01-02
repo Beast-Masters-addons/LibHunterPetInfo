@@ -9,9 +9,9 @@ local project = _G.WOW_PROJECT_ID
 
 ---@type BMUtilsText
 local text_utils = _G.LibStub('BMUtilsText')
-local PetFamilySpells = _G.PetFamilySpells
-local PetFamilySpellsId = _G.PetFamilySpellsId
-local PetFamilies = _G.PetFamilies
+local PetFamilySpells = _G['PetFamilySpells' .. project]
+local PetFamilySpellsId = _G['PetFamilySpellsId' .. project]
+local PetFamilies = _G['PetFamilies' .. project]
 local PetProperties = _G.PetProperties
 local PetSpellSources = _G['PetSpellSources' .. project]
 

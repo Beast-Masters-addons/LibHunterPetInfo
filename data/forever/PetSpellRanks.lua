@@ -1,5 +1,5 @@
 ---Pet spell ranks indexed by icon
-_G['PetSpellRanks'] = {
+_G['PetSpellRanks18'] = {
     ["ability_bullrush"] = {
         [1] = 6280,
         [2] = 6281,
@@ -28,7 +28,7 @@ _G['PetSpellRanks'] = {
         [4] = 6446,
         [5] = 6447,
     },
-    ["ability_racial_cannibalize"] = {
+    ["ability_druid_ferociousbite"] = {
         [1] = 17253,
         [2] = 17255,
         [3] = 17256,
@@ -103,7 +103,7 @@ _G['PetSpellRanks'] = {
         [9] = 5041,
         [10] = 5042,
     },
-    ["ability_hunter_pet_vulture"] = {
+    ["ability_hunter_pet_bat"] = {
         [1] = 24423,
         [2] = 24577,
         [3] = 24578,

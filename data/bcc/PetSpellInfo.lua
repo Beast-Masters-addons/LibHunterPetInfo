@@ -1,4 +1,4 @@
-_G['PetSpellInfo'] = {
+_G['PetSpellInfo5'] = {
     [6280] = {
         ["SpellID"] = 6280,
         ["name"] = "Pet Hardiness",

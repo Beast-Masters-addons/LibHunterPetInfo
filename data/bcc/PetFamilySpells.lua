@@ -1,5 +1,5 @@
 ---Pet family spells indexed by icon
-_G['PetFamilySpells'] = {
+_G['PetFamilySpells5'] = {
     ["ability_hunter_pet_wolf"] = { "ability_racial_cannibalize", "ability_druid_dash", "ability_hunter_pet_wolf", "spell_fire_firearmor", "spell_frost_frostward", "spell_nature_starfall", "spell_nature_resistnature", "spell_shadow_antishadow", "spell_nature_unyeildingstamina", "spell_nature_spiritarmor", "ability_druid_cower", "ability_physical_taunt", "spell_nature_guardianward", "spell_magic_lesserinvisibilty" },
     ["ability_hunter_pet_cat"] = { "ability_racial_cannibalize", "ability_druid_rake", "ability_druid_dash", "ability_druid_supriseattack", "spell_fire_firearmor", "spell_frost_frostward", "spell_nature_starfall", "spell_nature_resistnature", "spell_shadow_antishadow", "spell_nature_unyeildingstamina", "spell_nature_spiritarmor", "ability_druid_cower", "ability_physical_taunt", "spell_nature_guardianward", "spell_magic_lesserinvisibilty" },
     ["ability_hunter_pet_spider"] = { "ability_racial_cannibalize", "spell_fire_firearmor", "spell_frost_frostward", "spell_nature_starfall", "spell_nature_resistnature", "spell_shadow_antishadow", "spell_nature_unyeildingstamina", "spell_nature_spiritarmor", "ability_druid_cower", "ability_physical_taunt", "spell_nature_guardianward", "spell_magic_lesserinvisibilty" },

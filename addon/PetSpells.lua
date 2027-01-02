@@ -10,13 +10,15 @@ local LibPet = _G.LibStub('LibHunterPetInfo')
 local text_utils = _G.LibStub('BMUtilsText')
 ---@type BMUtilsTable
 local table_utils = _G.LibStub('BMUtilsTable')
+local project = _G.WOW_PROJECT_ID
 --Data tables
-local PetSpellInfo = _G.PetSpellInfo
-local PetSpellRanks = _G.PetSpellRanks
-local PetSpellRanksId = _G.PetSpellRanksId
+---@type PetSpellInfo
+local PetSpellInfo = _G['PetSpellInfo' .. project]
+local PetSpellRanks = _G['PetSpellRanks' .. project]
+local PetSpellRanksId = _G['PetSpellRanksId' .. project]
 local PetSpellProperties = _G.PetSpellProperties
-local PetSpellTextureToID = _G.PetSpellTextureToID
-local PetFamilySpellsId = _G.PetFamilySpellsId
+local PetSpellTextureToID = _G['PetSpellTextureToID' .. project]
+local PetFamilySpellsId = _G['PetFamilySpellsId' .. project]
 local PetSpellSources = _G['PetSpellSources' .. project]
 --Built-in functions
 local GetCraftIcon = _G.GetCraftIcon

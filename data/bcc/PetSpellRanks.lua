@@ -1,5 +1,5 @@
 ---Pet spell ranks indexed by icon
-_G['PetSpellRanks'] = {
+_G['PetSpellRanks5'] = {
     ["ability_bullrush"] = {
         [1] = 6280,
         [2] = 6281,

@@ -1,4 +1,4 @@
-_G['PetFamilies'] = {
+_G['PetFamilies2'] = {
     [1] = {
         ["id"] = 1,
         ["name"] = "Wolf",

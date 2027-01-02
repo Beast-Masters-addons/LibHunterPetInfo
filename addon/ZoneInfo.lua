@@ -7,7 +7,7 @@ if not ZoneInfo then
     return
 end
 
-local MapToZone = _G.MapToZone
+local MapToZone = _G['MapToZone'.._G.WOW_PROJECT_ID]
 
 function ZoneInfo.getZoneId(mapId)
     local zoneId = MapToZone[mapId]

@@ -1,5 +1,5 @@
 ---Pet spell ranks indexed by base spell ID
-_G['PetSpellRanksId'] = {
+_G['PetSpellRanksId11'] = {
     [23145] = {
         [1] = 23145,
     },

@@ -1,5 +1,5 @@
 ---Pet spell ranks indexed by icon
-_G['PetSpellRanks'] = {
+_G['PetSpellRanks11'] = {
     ["spell_shadow_burningspirit"] = {
         [1] = 23145,
     },
