@@ -8,6 +8,8 @@ local test = _G['test']
 ---@type LibHunterPetSpells
 local PetSpells = _G.LibStub('LibHunterPetSpells')
 
+local wow_major = math.floor(tonumber(select(4, _G.GetBuildInfo()) / 10000))
+
 function test.testGetSpellInfo()
     local spell = PetSpells.getSpellInfo(16829)
     lu.assertEquals(spell['rank'], 3)
@@ -25,19 +27,6 @@ function test.testGetSpellRanks()
     lu.assertEquals(ranks[2], 16828)
 end
 
-function test.testGetSpellProperties()
-    local spell = PetSpells.getSpellProperties(24497)
-    lu.assertEquals(spell['icon'], 'spell_nature_starfall')
-    lu.assertEquals(spell['rank'], 2)
-end
-
-function test.testGetSpellPropertiesByIcon()
-    local spell = PetSpells.getSpellPropertiesByIcon('spell_nature_starfall', 2)
-    lu.assertEquals(spell['icon'], 'spell_nature_starfall')
-    lu.assertEquals(spell['rank'], 2)
-    lu.assertEquals(spell['id'], 24497)
-end
-
 function test.testGetSpellFromIcon()
     local spellId, spellName, iconTexture = PetSpells.getSpellFromIcon('spell_nature_starfall', 2)
     lu.assertEquals(spellId, 24497)
@@ -45,14 +34,26 @@ function test.testGetSpellFromIcon()
     lu.assertEquals(iconTexture, 136096)
 end
 
-function test.testGetSpellIconFromTexture()
-    local spellIcon = PetSpells.getSpellIconFromTexture(136096)
-    lu.assertEquals(spellIcon, 'spell_nature_starfall')
+function test.testGetSpellFromIcon2()
+    local spellId = PetSpells.getSpellFromIcon("spell_shadow_burningspirit", 3)
+    lu.assertEquals(spellId, 23148)
 end
 
-function test.testGetSkillSource()
-    local source = PetSpells.getSkillSource('ability_druid_supriseattack', 1)
-    lu.assertEquals(source, { 2406, 2731, 684, 768 })
+function test.testGetSpellSources()
+    local expected
+    if os.getenv('GAME_VERSION') == 'classic' then
+        expected = { 2563, 4143, 2565, 2727, 4341, 4413, 4396, 4411, 4344, 4412 }
+    else
+        expected = { 2563, 4143, 2565, 2727, 4341, 4343, 4412, 2753, 4344 }
+    end
+
+    local source = PetSpells.getSpellSources(17258)
+    lu.assertEquals(source, expected)
+end
+
+function test.testGetSpellSourceTrainer()
+    local source = PetSpells.getSpellSources(24444)
+    lu.assertEquals(source, 'trainer')
 end
 
 function test.testGenerateNamesToIcons()
@@ -72,9 +73,26 @@ function test.testLearnableByFamily()
     lu.assertEquals(status2, false)
 end
 
+function test.testLearnableByFamilyBaseSpellId()
+    local status = PetSpells.learnableByFamily(16827, 4) --Bear learns claw
+    lu.assertEquals(status, true)
+    local status2 = PetSpells.learnableByFamily(16827, 3) --Spider does not learn claw
+    lu.assertEquals(status2, false)
+end
+
+function test.testLearnableByFamilyRank2SpellId()
+    local status = PetSpells.learnableByFamily(16828, 4) --Bear learns claw
+    lu.assertEquals(status, true)
+    local status2 = PetSpells.learnableByFamily(16828, 3) --Spider does not learn claw
+    lu.assertEquals(status2, false)
+end
+
 function test.testLearnableByFamilies()
-    local families = PetSpells.learnableByFamilies('inv_weapon_shortblade_28')
-    lu.assertEquals(families, { 5, 31 })
+    --Added in Burning Crusade
+    if wow_major >= 2 then
+        local families = PetSpells.learnableByFamilies('inv_weapon_shortblade_28')
+        lu.assertEquals(families, { 5, 31 })
+    end
 end
 
 function test.testGetFamilySpells()

@@ -17,13 +17,18 @@ function test.testFamilyName()
 	lu.assertEquals(LibPet.familyName(4), 'Bear')
 end
 
-function test.testPetSkills()
-	local skills = LibPet.petSkills(2731)
-	lu.assertEquals(skills, {ability_druid_cower=4, ability_druid_supriseattack=1})
+function test.testPetSpells()
+    local spells = LibPet.petSpells(2731)
+    lu.assertEquals(spells, { 1755, 24450 })
 end
 
-function test.testPetNoSkills()
-	local skills = LibPet.petSkills(686)
+function test.testPetSpells2()
+    local spells = LibPet.petSpells(1195)
+    lu.assertEquals(spells, { 17255 })
+end
+
+function test.testPetNoSpells()
+	local skills = LibPet.petSpells(686)
 	lu.assertEquals(skills, nil)
 end
 
