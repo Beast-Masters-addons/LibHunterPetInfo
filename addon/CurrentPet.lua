@@ -46,7 +46,7 @@ function CurrentPet.spells()
         end
 
         local spellId = bitand(petActionID, 0xFFFFFF)
-        petSkills[spellId] = PetSpells.getSpellProperties(spellId)
+        petSkills[spellId] = PetSpells.getSpellInfo(spellId)
 
         slot = slot + 1
     end

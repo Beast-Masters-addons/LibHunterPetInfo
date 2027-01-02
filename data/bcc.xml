@@ -7,7 +7,6 @@
     <Script file="bcc\PetFamilySpellsId.lua"/>
     <Script file="bcc\PetProperties.lua"/>
     <Script file="bcc\PetSpellInfo.lua"/>
-    <Script file="bcc\PetSpellProperties.lua"/>
     <Script file="bcc\PetSpellRanks.lua"/>
     <Script file="bcc\PetSpellRanksId.lua"/>
     <Script file="bcc\PetSpellSources.lua"/>

@@ -16,7 +16,6 @@ local project = _G.WOW_PROJECT_ID
 local PetSpellInfo = _G['PetSpellInfo' .. project]
 local PetSpellRanks = _G['PetSpellRanks' .. project]
 local PetSpellRanksId = _G['PetSpellRanksId' .. project]
-local PetSpellProperties = _G.PetSpellProperties
 local PetSpellTextureToID = _G['PetSpellTextureToID' .. project]
 local PetFamilySpellsId = _G['PetFamilySpellsId' .. project]
 local PetSpellSources = _G['PetSpellSources' .. project]
@@ -95,20 +94,6 @@ function PetSpells.getSpellRanks(spell)
     else
         return PetSpellRanks[spell]
     end
-end
-
-function PetSpells.getSpellProperties(spellId)
-    local properties = PetSpellProperties[spellId]
-    local localizedName = _G.C_Spell.GetSpellInfo(properties['id'])
-    if localizedName ~= nil then
-        properties['name'] = localizedName['name']
-    end
-    return properties
-end
-
-function PetSpells.getSpellPropertiesByIcon(spellIcon, rank)
-    local spellId = PetSpells.getSpellFromIcon(spellIcon, rank)
-    return PetSpells.getSpellProperties(spellId)
 end
 
 ---Get spell from icon name and rank

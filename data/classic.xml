@@ -7,7 +7,6 @@
     <Script file="classic\PetFamilySpellsId.lua"/>
     <Script file="classic\PetProperties.lua"/>
     <Script file="classic\PetSpellInfo.lua"/>
-    <Script file="classic\PetSpellProperties.lua"/>
     <Script file="classic\PetSpellRanks.lua"/>
     <Script file="classic\PetSpellRanksId.lua"/>
     <Script file="classic\PetSpellSources.lua"/>

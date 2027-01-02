@@ -5,5 +5,4 @@
     <Script file="retail\PetFamilyMembers.lua"/>
     <Script file="retail\PetFamilySpells.lua"/>
     <Script file="retail\PetProperties.lua"/>
-    <Script file="retail\PetSpellProperties.lua"/>
 </Ui>
