@@ -1,3 +1,4 @@
+loadfile('../scripts/build_utils/wow_api/constants.lua')()
 loadfile('../scripts/build_utils/wow_api/functions.lua')()
 loadfile('../scripts/build_utils/wow_api/frame.lua')()
 _G.BOOKTYPE_PET = "pet"
