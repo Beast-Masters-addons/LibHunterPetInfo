@@ -4,6 +4,7 @@ local beast_lore_target
 local addonName = ...
 ---@type LibHunterPetBeastLore
 local BeastLore = _G.LibStub("LibHunterPetBeastLore")
+local canaccessvalue = _G.canaccessvalue
 
 -- Event handler
 function frame:OnEvent(event, ...)
@@ -25,7 +26,7 @@ end
 frame:SetScript("OnEvent", frame.OnEvent)
 
 function frame.UNIT_SPELLCAST_SENT(_, target, _, spell)
-    if spell == 1462 then
+    if canaccessvalue(spell) and spell == 1462 then
         --@debug@
         print('Beast lore casted at ' .. target)
         --@end-debug@
@@ -35,7 +36,7 @@ function frame.UNIT_SPELLCAST_SENT(_, target, _, spell)
 end
 
 function frame.UNIT_SPELLCAST_SUCCEEDED(_, _, spell)
-    if spell == 1462 then
+    if canaccessvalue(spell) and spell == 1462 then
         --@debug@
         print('Beast lore successful')
         --@end-debug@
