@@ -20,7 +20,7 @@ function test.testSpells()
     local spell = spells[17257]
     lu.assertEquals(spell['name'], 'Bite')
     lu.assertEquals(spell['rank'], 4)
-    lu.assertEquals(spell['id'], 17257)
+    lu.assertEquals(spell['SpellID'], 17257)
 end
 
 os.exit(lu.LuaUnit.run())
